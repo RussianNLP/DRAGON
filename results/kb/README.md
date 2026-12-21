@@ -8,15 +8,16 @@ These are self-run submissions scored with the official `rag_bench.evaluator.eva
 
 The first version of this PR was labelled `qwen3.8`, but the `qwen3.8:latest` tag on my Ollama host was pointing to a gemma4 model. I apologize for the mistake. The original run is kept below under its real name (`gemma4`), and a new run on the actual qwen3.8 is added next to it. Both use the same kb build and settings; only the chat model differs, and each run has its own index built from scratch.
 
-## Setup (both runs)
+## Setup (all runs)
 
 - Dataset: `ai-forever/hist-rag-bench-*`, revision `1.15.0`, 542 texts, 600 questions (150 per type).
 - Embeddings: `qwen3-embedding:0.6b`.
 - Index: all 542 texts indexed with entity/relation extraction and community summaries.
 - Answering: retrieval and Graph-of-Thoughts synthesis, followed by one extra chat call that reduces the answer to its bare value (name, number, date or short list), so that Exact Match, Substring Match and ROUGE are meaningful. `found_ids` are the retrieved public text ids in ranked order.
-- Chat / graph extraction model, thinking disabled, served by Ollama on local hardware, no external API calls:
+- Chat model, thinking disabled. The two 2026-10 runs served it with Ollama on local hardware, no external API calls; the DeepSeek run used the DeepSeek API:
   - `gemma4/`: gemma4, 25.2B, Q4_K_M (run of 2026-10-04, previously mislabelled `qwen3.8`).
   - `qwen3.8/`: qwen3.8, architecture qwen35, 27.3B, Q4_K_M (run of 2026-10-09).
+  - `deepseek-flash/`: DeepSeek V4.1 Flash, snapshot 1214, DeepSeek API (run of 2026-12-21). Reuses the qwen3.8 index, including its graph extraction; only the answering chat model differs.
 
 ## Results
 
@@ -27,7 +28,22 @@ Same columns and averaging as the leaderboard app (per-category mean of `simple/
 | Model | Embeddings | Top k | Retrieval (avg) | Generation (avg) | Total Score | Version | Last Updated |
 |---|---|---|---|---|---|---|---|
 | Qwen3.8-27B (kb graphRAG) (aa045f) | qwen3-embedding:0.6b | 10 | 0.7716 | 0.6474 | 0.7095 | 1.15.0 | 2026-10-09 |
+| DeepSeek-V4.1-Flash-1214 (kb graphRAG) | qwen3-embedding:0.6b | 10 | 0.7971 | 0.5972 | 0.6972 | 1.15.0 | 2026-12-21 |
 | gemma4-25B (kb graphRAG) (fe39ea) | qwen3-embedding:0.6b | 10 | 0.7505 | 0.6244 | 0.6874 | 1.15.0 | 2026-10-04 |
+
+### deepseek-flash (`deepseek-flash/`)
+
+| Metric | Overall | cond | mh | set | simple |
+|---|---|---|---|---|---|
+| Hit Rate | 0.9236 | 0.9200 | 0.9478 | 0.9133 | 0.9133 |
+| MRR | 0.6707 | 0.6640 | 0.6597 | 0.7377 | 0.6212 |
+| ROUGE-1 | 0.6135 | 0.7418 | 0.6179 | 0.5113 | 0.5832 |
+| ROUGE-2 | 0.4041 | 0.5397 | 0.3627 | 0.2818 | 0.4324 |
+| ROUGE-L | 0.5809 | 0.7396 | 0.6171 | 0.3856 | 0.5814 |
+| Exact Match | 0.2733 | 0.5600 | 0.3200 | 0.0000 | 0.2133 |
+| Substring Match | 0.3133 | 0.5867 | 0.3467 | 0.0200 | 0.3000 |
+
+After the first pass, a local metering proxy restarted. Question ids 575–599 were rerun cleanly; this report uses that rerun.
 
 ### qwen3.8 (`qwen3.8/`)
 
@@ -69,7 +85,7 @@ from rag_bench import evaluator
 
 version = "1.15.0"
 results = {k: {"found_ids": [int(x) for x in v["found_ids"]], "model_answer": v["model_answer"]}
-           for k, v in json.load(open("qwen3.8/submission.json")).items()}
+           for k, v in json.load(open("deepseek-flash/submission.json")).items()}
 qa = load_dataset("ai-forever/hist-rag-bench-private-qa", revision=version)
 texts = load_dataset("ai-forever/hist-rag-bench-private-texts", revision=version)
 mapping = {t["public_id"]: t["id"] for t in texts["train"]}

@@ -1,0 +1,71 @@
+{
+  "dragon_version": "1.15.0",
+  "n_questions": 600,
+  "average_metrics": {
+    "overall": {
+      "retrieval": {
+        "hit_rate": 0.923611111111111,
+        "mrr": 0.6706811050791314
+      },
+      "generation": {
+        "rouge1": 0.613530744777873,
+        "rouge2": 0.4041350335608639,
+        "rougeL": 0.5809224482939854,
+        "exact_match": 0.2733333333333333,
+        "substring_match": 0.31333333333333335
+      }
+    },
+    "cond": {
+      "retrieval": {
+        "hit_rate": 0.92,
+        "mrr": 0.6640452232952233
+      },
+      "generation": {
+        "rouge1": 0.7418400673400672,
+        "rouge2": 0.5397063492063492,
+        "rougeL": 0.739617845117845,
+        "exact_match": 0.56,
+        "substring_match": 0.5866666666666667
+      }
+    },
+    "mh": {
+      "retrieval": {
+        "hit_rate": 0.9477777777777777,
+        "mrr": 0.6597480112480112
+      },
+      "generation": {
+        "rouge1": 0.6178536759078554,
+        "rouge2": 0.36271264539840387,
+        "rougeL": 0.6171129351671146,
+        "exact_match": 0.32,
+        "substring_match": 0.3466666666666667
+      }
+    },
+    "set": {
+      "retrieval": {
+        "hit_rate": 0.9133333333333333,
+        "mrr": 0.7377051744551744
+      },
+      "generation": {
+        "rouge1": 0.511263332807802,
+        "rouge2": 0.28175796958908733,
+        "rougeL": 0.3855708876129929,
+        "exact_match": 0.0,
+        "substring_match": 0.02
+      }
+    },
+    "simple": {
+      "retrieval": {
+        "hit_rate": 0.9133333333333333,
+        "mrr": 0.6212260113181166
+      },
+      "generation": {
+        "rouge1": 0.5831659030557671,
+        "rouge2": 0.43236317004961505,
+        "rougeL": 0.5813881252779893,
+        "exact_match": 0.21333333333333335,
+        "substring_match": 0.3
+      }
+    }
+  }
+}
