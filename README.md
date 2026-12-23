@@ -4,6 +4,15 @@
   <img src="./static/images/title.png" width="260px" />
 </p>
 
+> [!NOTE]
+> **Project status: no longer actively maintained**
+>
+> Regular dataset updates for DRAGON have been discontinued. The latest released version in **2025**.
+> The code and all previously released dataset versions remain publicly available under their original licenses and can still be used for research and for reproducing published results.
+> Issues and pull requests may not be reviewed.
+>
+> We apologize for any inconvenience and thank everyone who has used and contributed to the benchmark.
+
 ## Architecture
 
 The benchmark is designed to evaluate retrieval-augmented generation (RAG) systems in a realistic way, dynamically evolving news domain. It's architecture prioritizes modularity, automation, and reproducibility while addressing the core challenges in the RAG evaluation landscape.
