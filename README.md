@@ -7,7 +7,7 @@
 > [!NOTE]
 > **Project status: no longer actively maintained**
 >
-> Regular dataset updates for DRAGON have been discontinued. The latest released version in **2025**.
+> Regular dataset updates for DRAGON have been discontinued. The latest released version is **1.15.0 (December 2025)**.
 > The code and all previously released dataset versions remain publicly available under their original licenses and can still be used for research and for reproducing published results.
 > Issues and pull requests may not be reviewed.
 >
