@@ -32,7 +32,7 @@ Our QA datasets are available on Hugging Face:
 - [ai-forever/hist-rag-bench-private-qa](https://huggingface.co/datasets/ai-forever/hist-rag-bench-private-qa)
 - [ai-forever/hist-rag-bench-private-texts](https://huggingface.co/datasets/ai-forever/hist-rag-bench-private-texts)
 
-Datasets are updated once a month. To get the list of version programmatically you can use the following snippet:
+> Regular dataset updates for DRAGON have been discontinued. The latest released version is **1.15.0 (December 2025)**. To get the list of version programmatically you can use the following snippet:
 
 ```python
 from huggingface_hub import list_repo_refs
